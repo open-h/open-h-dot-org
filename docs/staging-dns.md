@@ -50,7 +50,7 @@ minutes). Then in the repo go to **Settings > Pages** and tick **Enforce HTTPS**
 The page does not appear until the workflow has been run and approved:
 
 1. **Actions > Deploy site to GitHub Pages > Run workflow**, on `main`.
-2. Keep the default release (`20261019-hospital-release`) or enter another
+2. Keep the default release (`20261214-six-initiatives`) or enter another
    folder name under `website-releases/`.
 3. When the deploy job pauses, approve it in the `github-pages` environment.
 

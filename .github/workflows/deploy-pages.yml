@@ -13,7 +13,7 @@ on:
       release:
         description: "Folder under website-releases/ to publish"
         required: true
-        default: "20261019-hospital-release"
+        default: "20261214-six-initiatives"
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  RELEASE: ${{ inputs.release || '20261019-hospital-release' }}
+  RELEASE: ${{ inputs.release || '20261214-six-initiatives' }}
 
 jobs:
   build:
