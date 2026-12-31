@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - "website-releases/**"
+      - "scripts/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
     inputs:
@@ -31,28 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Stage site files
-        run: |
-          set -euo pipefail
-          case "$RELEASE" in
-            *[!A-Za-z0-9._-]*|"") echo "Invalid release name: $RELEASE"; exit 1 ;;
-          esac
-          src="website-releases/$RELEASE/source"
-          [ -f "$src/index.html" ] || { echo "No index.html in $src"; exit 1; }
-          mkdir _site
-          cp "$src"/index.html _site/
-          cp "$src"/*.css "$src"/*.js _site/
-          cp -R "$src"/assets _site/assets
-
-      - name: Check that every referenced file exists
-        run: |
-          set -euo pipefail
-          missing=0
-          for ref in $(grep -oE '(src|href)="/[^"/][^"]*"' _site/index.html | sed -E 's/^(src|href)="//; s/"$//'); do
-            if [ ! -f "_site$ref" ]; then echo "Missing: $ref"; missing=1; fi
-          done
-          [ "$missing" -eq 0 ] || exit 1
-          echo "All referenced files present in release $RELEASE"
+      - name: Stage site files and check references
+        run: bash scripts/stage-release.sh "$RELEASE" _site
 
       - uses: actions/configure-pages@v5
 
